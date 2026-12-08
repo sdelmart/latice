@@ -176,8 +176,8 @@
     -fx-text-fill: #071929;
     -fx-font-size: 15px;
     -fx-font-weight: bold;
-    -fx-background-radius: 24;
-    -fx-border-radius: 24;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
     -fx-border-color: rgba(255, 246, 214, 0.75);
     -fx-border-width: 1;
     -fx-padding: 11 32;
@@ -204,8 +204,8 @@
     -fx-text-fill: #f8f1df;
     -fx-font-size: 13px;
     -fx-font-weight: bold;
-    -fx-background-radius: 22;
-    -fx-border-radius: 22;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
     -fx-border-color: rgba(240, 190, 91, 0.48);
     -fx-border-width: 1.2;
     -fx-padding: 9 20;
@@ -635,9 +635,9 @@
 
 .action-dock {
     -fx-background-color: linear-gradient(to bottom, rgba(12, 39, 64, 0.88), rgba(5, 20, 35, 0.94));
-    -fx-background-radius: 30;
+    -fx-background-radius: 18;
     -fx-border-color: linear-gradient(to right, rgba(240, 190, 91, 0.35), rgba(250, 224, 148, 0.65), rgba(240, 190, 91, 0.35));
-    -fx-border-radius: 30;
+    -fx-border-radius: 18;
     -fx-border-width: 1.5;
     -fx-padding: 9 16 9 16;
     -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.58), 22, 0.22, 0, 6);
@@ -776,8 +776,8 @@
     -fx-text-fill: #f8f1df;
     -fx-font-size: 12px;
     -fx-font-weight: bold;
-    -fx-background-radius: 14;
-    -fx-border-radius: 14;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
     -fx-border-color: rgba(240, 190, 91, 0.35);
     -fx-border-width: 1;
     -fx-padding: 5 11 5 11;
@@ -829,9 +829,9 @@
 
 .settings-tabs {
     -fx-background-color: rgba(6, 22, 38, 0.78);
-    -fx-background-radius: 16;
+    -fx-background-radius: 14;
     -fx-border-color: rgba(240, 190, 91, 0.30);
-    -fx-border-radius: 16;
+    -fx-border-radius: 14;
     -fx-border-width: 1;
     -fx-padding: 4;
 }
@@ -841,7 +841,7 @@
     -fx-text-fill: rgba(248, 241, 223, 0.72);
     -fx-font-size: 13px;
     -fx-font-weight: bold;
-    -fx-background-radius: 12;
+    -fx-background-radius: 10;
     -fx-padding: 8 16 8 16;
     -fx-cursor: hand;
 }
@@ -1010,9 +1010,9 @@
     -fx-font-weight: bold;
     -fx-font-size: 13px;
     -fx-padding: 10 16 10 16;
-    -fx-background-radius: 22;
+    -fx-background-radius: 12;
     -fx-border-color: rgba(116, 226, 214, 0.55);
-    -fx-border-radius: 22;
+    -fx-border-radius: 12;
     -fx-border-width: 1.2;
     -fx-cursor: hand;
 }
