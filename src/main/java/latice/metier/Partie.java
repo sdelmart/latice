@@ -21,6 +21,7 @@ public class Partie {
     private final Plateau plateau;
     private final int[] toursRestants = { Regles.TOURS_PAR_JOUEUR, Regles.TOURS_PAR_JOUEUR };
     private final int[] tuilesPosees = new int[2];
+    private final List<HistoriqueParties.CoupReplay> journalCoups = new ArrayList<>();
     private int tuilesPoseesCeTour;
 
     public Partie(String nomJoueur1, String nomJoueur2) {
@@ -66,6 +67,10 @@ public class Partie {
         return tuilesPoseesCeTour;
     }
 
+    public List<HistoriqueParties.CoupReplay> journalCoups() {
+        return List.copyOf(journalCoups);
+    }
+
     /** Nombre de tuiles que le joueur courant peut encore poser pendant ce tour. */
     public int actionsRestantes() {
         Joueur joueur = joueurCourant();
@@ -108,6 +113,8 @@ public class Partie {
         joueur.rack().retirerTuile(tuile);
         int points = Regles.pointsGagnes(plateau, plateau.obtenirTuilesPlacees(), pos);
         joueur.ajouterPoints(points);
+        journalCoups.add(new HistoriqueParties.CoupReplay(
+                joueur.nom(), pos.posX(), pos.posY(), tuile.obtenirCouleur(), tuile.obtenirSymbole(), points));
 
         tuilesPoseesCeTour++;
         tuilesPosees[indice(joueur)]++;
