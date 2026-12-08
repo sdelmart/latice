@@ -1,59 +1,115 @@
+<div align="center">
+
+<img src="packaging/icons/latice.png" alt="Logo Latice" width="120" height="120" />
+
 # Latice
 
+**Jeu de plateau stratégique en JavaFX** — associez couleurs et symboles sur une mosaïque océanique, en duo local ou face à une IA tactique.
+
+[![Dernière version](https://img.shields.io/github/v/release/sdelmart/latice?label=version&color=f0be5b)](https://github.com/sdelmart/latice/releases/latest)
 [![CI](https://github.com/sdelmart/latice/actions/workflows/ci.yml/badge.svg)](https://github.com/sdelmart/latice/actions/workflows/ci.yml)
+![Plateformes](https://img.shields.io/badge/plateformes-macOS%20%C2%B7%20Windows%20%C2%B7%20Linux-1e88e5)
+![Java 17](https://img.shields.io/badge/Java-17%20%2F%20JavaFX%2022-orange)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-![Java 17](https://img.shields.io/badge/Java-17-orange)
 
-Jeu de plateau (type Qwirkle) en JavaFX, développé initialement en SAE 1ère année de BUT Informatique
-puis repris et enrichi individuellement.
+**[⬇ Télécharger le jeu (v2.0.0)](https://github.com/sdelmart/latice/releases/latest)**
 
-## Télécharger
+</div>
 
-Les [**releases**](https://github.com/sdelmart/latice/releases/latest) fournissent le jeu prêt à lancer, **sans rien installer** (l'application embarque son environnement Java) :
+---
 
-| Système | Fichier |
-|---|---|
-| Windows (x64) | `Latice-<version>-windows-x64.zip` (ou `.tar.gz`, ou `.msi`) |
-| macOS Apple Silicon | `Latice-<version>-macos-arm64.tar.gz` (ou `.dmg`) |
-| macOS Intel | `Latice-<version>-macos-x64.tar.gz` (ou `.dmg`) |
-| Linux x86-64 | `Latice-<version>-linux-x64.tar.gz` (ou `.deb`) |
-| Linux ARM64 | `Latice-<version>-linux-arm64.tar.gz` (ou `.deb`) |
+Développé initialement en SAE 1ère année de BUT Informatique, puis entièrement repris, modernisé et enrichi individuellement : nouvelle direction artistique **Océan Nocturne & Mosaïque Dorée**, profils avec statistiques et trophées, replays en direct, IA à 3 niveaux, mode Chrono (Blitz) et séries Best-of-3.
 
-Extraire l'archive puis lancer `Latice` (`Latice.exe` sous Windows, `Latice.app` sous macOS, `bin/Latice` sous Linux).
-L'application n'étant pas signée par un éditeur certifié, Windows SmartScreen et macOS Gatekeeper peuvent afficher un
-avertissement au premier lancement (détails dans les notes de chaque release). Sommes de contrôle : `SHA256SUMS.txt`.
+---
+
+## Télécharger et installer
+
+**Aucune installation de Java n'est nécessaire** : chaque paquet embarque son propre environnement d'exécution. Choisissez le fichier correspondant à votre système (ou consultez la **[page des releases](https://github.com/sdelmart/latice/releases/latest)**) :
+
+| Système | Installeur natif | Archive portable |
+|---|---|---|
+| **macOS Apple Silicon** (M1, M2, M3, M4) | [`Latice-2.0.0-macos-arm64.dmg`](https://github.com/sdelmart/latice/releases/download/v2.0.0/Latice-2.0.0-macos-arm64.dmg) | [`Latice-2.0.0-macos-arm64.tar.gz`](https://github.com/sdelmart/latice/releases/download/v2.0.0/Latice-2.0.0-macos-arm64.tar.gz) |
+| **macOS Intel** | [`Latice-2.0.0-macos-x64.dmg`](https://github.com/sdelmart/latice/releases/download/v2.0.0/Latice-2.0.0-macos-x64.dmg) | [`Latice-2.0.0-macos-x64.tar.gz`](https://github.com/sdelmart/latice/releases/download/v2.0.0/Latice-2.0.0-macos-x64.tar.gz) |
+| **Windows (x64)** | [`Latice-2.0.0-windows-x64.msi`](https://github.com/sdelmart/latice/releases/download/v2.0.0/Latice-2.0.0-windows-x64.msi) | [`Latice-2.0.0-windows-x64.zip`](https://github.com/sdelmart/latice/releases/download/v2.0.0/Latice-2.0.0-windows-x64.zip) |
+| **Linux x86-64** (Ubuntu, Debian, Mint…) | [`Latice-2.0.0-linux-x64.deb`](https://github.com/sdelmart/latice/releases/download/v2.0.0/Latice-2.0.0-linux-x64.deb) | [`Latice-2.0.0-linux-x64.tar.gz`](https://github.com/sdelmart/latice/releases/download/v2.0.0/Latice-2.0.0-linux-x64.tar.gz) |
+| **Linux ARM64** | [`Latice-2.0.0-linux-arm64.deb`](https://github.com/sdelmart/latice/releases/download/v2.0.0/Latice-2.0.0-linux-arm64.deb) | [`Latice-2.0.0-linux-arm64.tar.gz`](https://github.com/sdelmart/latice/releases/download/v2.0.0/Latice-2.0.0-linux-arm64.tar.gz) |
+
+Sommes de contrôle : [`SHA256SUMS.txt`](https://github.com/sdelmart/latice/releases/download/v2.0.0/SHA256SUMS.txt).
+
+- **macOS** : ouvrez le `.dmg` et glissez **Latice** dans *Applications*. L'application n'étant pas notarisée par Apple, si macOS indique qu'elle provient d'un développeur non identifié ou est « endommagée », lancez dans le Terminal :
+  ```bash
+  xattr -cr /Applications/Latice.app
+  ```
+- **Windows** : lancez le `.msi` (ou extrayez le `.zip` puis ouvrez `Latice\Latice.exe`). Si Windows SmartScreen affiche un avertissement : *Informations complémentaires → Exécuter quand même*.
+- **Linux** : installez le `.deb` avec `sudo apt install ./Latice-2.0.0-linux-*.deb`, ou extrayez le `.tar.gz` puis lancez `./Latice/bin/Latice`.
+
+---
 
 ## Fonctionnalités
 
-- Menu principal façon jeu vidéo (Jouer, Profils, Règles, Paramètres, Crédits) avec navigation en fondu.
-- **Mode 2 joueurs** ou **mode solo contre une IA** (l'IA cherche le coup légal le plus rentable sur son rack).
-- Aide au placement : les cases où une tuile peut être posée s'illuminent pendant le glisser-déposer.
-- **Sauvegarde automatique et reprise** : la partie est sauvegardée à chaque tour, le bouton *Continuer* du menu la reprend.
-- Règles de Latice appliquées dans un seul module testé : une tuile doit être compatible (même couleur ou même symbole) avec **toutes** les tuiles qu'elle touche ; la partie s'arrête aussi quand un joueur vide son rack et sa pioche.
-- Personnalisation : pseudo + couleur par joueur (mémorisés d'une partie à l'autre).
-- Historique des parties jouées (panneau "Profils").
-- Musique et effets sonores sélectionnables, plusieurs fonds d'écran (dégradés et photos), tout configurable et persistant dans Paramètres.
-- Écran de fin de partie avec scores détaillés, et boutons Rejouer / Menu principal.
+### Gameplay & modes de jeu
+- **2 joueurs local** ou **Solo contre une IA** avec **3 niveaux de difficulté** (*Facile*, *Normale*, *Difficile* avec achat d'actions supplémentaires) et vitesse réglable.
+- **Mode Série (Best-of-3)** : enchaînez jusqu'à 2 manches gagnantes avec suivi du score de série dans le HUD.
+- **Mode Chrono / Blitz** (optionnel) : limite de **20 s** ou **30 s** par tour avec alerte visuelle sous 5 secondes et passage automatique à 0.
+- **Ergonomie fluide** :
+  - **Glisser-déposer** avec aperçu visuel de la tuile **ou clic-pour-poser** (cliquez une tuile du rack puis une case valide).
+  - **Aide au placement** : les cases légales s'illuminent automatiquement.
+  - **Surbrillance du dernier coup joué** (halo turquoise sur la ou les tuiles posées au tour précédent).
+  - **Bouton Indice (`H`)** : met en surbrillance le meilleur coup conseillé.
+  - **Popups de score flottants** (`+2 pts !`, `☀ +4 pts !`) et **validation automatique de fin de tour** dès qu'aucune action ou coup légal ne reste.
+- **Sauvegarde automatique & reprise** : la partie est enregistrée à chaque tour (*Continuer* dans le menu principal).
+- **Règles illustrées** intégrées dans le jeu en 7 cartes claires.
 
-## Prérequis
+### Profils, statistiques, trophées & replays
+- **Profils joueurs** : créez, modifiez ou supprimez vos profils (pseudo + couleur préférée) avec sélection rapide en 1 clic dans *Nouvelle Partie*.
+- **Statistiques par joueur** : parties jouées, victoires, taux de victoire (%), record de points et série de victoires en cours.
+- **7 Trophées / Succès à débloquer** : *Première victoire*, *Coup royal (+4 pts)*, *Maître du Blitz*, *Tombeur de l'IA*, *Série de 3*, *Champion Bo3*, *Vétéran (10 parties)*.
+- **Replays en direct** : chaque partie enregistre l'ensemble des coups ; l'écran **Replays** permet de revoir une partie coup par coup (lecture/pause, pas-à-pas, vitesse 1×/2×), de la renommer ou de la supprimer.
 
-- **JDK 17 ou plus récent** (aucune autre installation nécessaire : le Maven Wrapper fourni télécharge Maven tout seul).
+### Audio & personnalisation
+- **Paramètres complets** (2 onglets : *Audio & Visuel* et *Jeu & IA*) : choix des pistes musicales, volume + muet, effets sonores adoucis, galerie de fonds d'écran, activation des animations et de l'aide au placement.
 
-## Lancer le jeu
+---
 
-Depuis la racine du projet :
+## Raccourcis clavier (en partie)
 
-**macOS / Linux**
+| Touche | Action |
+|---|---|
+| `A` | Acheter une action supplémentaire (2 pts) |
+| `E` | Échanger le rack |
+| `P` | Passer son tour |
+| `H` | Afficher un indice (meilleur coup) |
+| `Échap` | Désélectionner la tuile active |
+
+---
+
+## Développement
+
+### Prérequis
+- **JDK 17 ou plus récent** (le Maven Wrapper fourni télécharge Maven et JavaFX automatiquement).
+
+### Lancer depuis les sources
+
 ```bash
+# macOS / Linux
 ./mvnw javafx:run
-```
 
-**Windows**
-```bash
+# Windows
 mvnw.cmd javafx:run
 ```
 
-Le wrapper télécharge automatiquement la bonne version de Maven puis les dépendances JavaFX natives correspondant à votre OS/architecture (Windows, Linux, macOS Intel/Apple Silicon).
+### Tests, couverture & analyse statique
+
+```bash
+# 67 tests unitaires + rapport JaCoCo (target/site/jacoco/index.html)
+./mvnw test
+
+# Inclure les tests d'interface TestFX (nécessite un écran)
+./mvnw test -Dtests.exclus=aucun
+
+# Analyse statique SpotBugs (0 erreur / 0 avertissement)
+./mvnw com.github.spotbugs:spotbugs-maven-plugin:4.8.6.4:check
+```
 
 ### Jar autonome
 
@@ -62,57 +118,23 @@ Le wrapper télécharge automatiquement la bonne version de Maven puis les dépe
 java -jar target/latice-*.jar
 ```
 
-Produit un `.jar` exécutable incluant toutes les dépendances, **pour le système sur lequel il a été construit** (les bibliothèques natives de JavaFX diffèrent selon l'OS et le processeur) ; un JDK 17+ est nécessaire pour le lancer. Pour distribuer le jeu, utiliser les paquets de la release.
+Contrôle d'intégrité d'un build : `java -jar target/latice-*.jar --verifier-ressources` vérifie les images, sons, écrans FXML, SQLite et bibliothèques natives JavaFX.
 
-Contrôle d'un build : `java -jar target/latice-*.jar --verifier-ressources` vérifie que toutes les ressources (images, sons, écrans, SQLite, natifs JavaFX) sont présentes ; la CI le lance sur chaque paquet de chaque plateforme.
+---
 
-## Lancer les tests
+## Architecture & CI
 
-```bash
-./mvnw test
-```
+Voir [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) pour les diagrammes et choix de conception.
 
-Génère aussi un rapport de couverture JaCoCo dans `target/site/jacoco/index.html`.
+- **`latice.metier`** — logique de jeu pure, sans JavaFX : `Regles`, `Partie`, `JoueurArtificiel`, `Sauvegarde`, `HistoriqueParties`, `GestionProfils`, `SuccesJeu`, `Plateau`, `Joueur`, `Pioche`, `Rack`, `Tuile`, `Arbitre`.
+- **`latice.controleur`** — contrôleurs JavaFX (`ControleurAccueil`, `ControleurDeJeu`, `ControleurFinDePartie`, `ControleurParametres`, `FenetreReplay`) et services (`Navigation`, `PreferencesJeu`, `ThemeVisuel`, `Musique`, `EffetsSonores`).
+- **Stockage local (`~/.latice/`)** : base SQLite (`historique.db` avec journal des coups), profils (`profils.properties`), succès (`succes.properties`), sauvegarde (`partie_en_cours.properties`). Redirigeable via `-Dlatice.donnees=...`.
+- **CI/CD GitHub Actions** : [ci.yml](.github/workflows/ci.yml) exécute les 67 tests + SpotBugs sur Ubuntu, Windows et macOS à chaque push ; [release.yml](.github/workflows/release.yml) génère et publie les applications natives pour les 5 plateformes à chaque tag `vX.Y.Z`.
 
-Les tests d'interface (TestFX, dossier `ControleurAccueilUITest`) nécessitent un affichage réel et
-sont donc exclus par défaut (utile en CI headless). Pour les inclure sur un poste avec écran :
+---
 
-```bash
-./mvnw test -Dtests.exclus=aucun
-```
+## Historique, licence & crédits
 
-## Compiler sans lancer
-
-```bash
-./mvnw compile
-```
-
-## Intégration continue
-
-Chaque push/PR sur `main` déclenche [la CI GitHub Actions](.github/workflows/ci.yml) : les 65 tests (hors tests d'interface, voir ci-dessus) tournent sur Ubuntu, Windows et macOS, un jar exécutable est construit et vérifié, et l'analyse statique (SpotBugs) doit passer sans aucun signalement.
-
-Pousser un tag `vX.Y.Z` (égal à la version du `pom.xml`) lance [le workflow de release](.github/workflows/release.yml) : l'application est empaquetée avec `jpackage` sur Linux x64 et ARM64, macOS Intel et Apple Silicon, et Windows, chaque paquet est vérifié, puis la release GitHub est publiée avec les archives, les installeurs et `SHA256SUMS.txt`.
-
-## Architecture
-
-Voir [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) pour le détail (diagrammes de classes, séquence du tour de l'IA, choix de conception). En résumé :
-
-- `latice.metier` — logique de jeu pure, sans dépendance JavaFX : `Regles` (placement, points, constantes), `Partie` (état et déroulement d'une partie), `Sauvegarde`, `JoueurArtificiel` (IA), `HistoriqueParties`, et les classes de base `Plateau`, `Joueur`, `Pioche`, `Rack`, `Tuile`, `Arbitre`.
-- `latice.controleur` — contrôleurs JavaFX (un par écran FXML) + utilitaires transverses (`Musique`, `EffetsSonores`, `ThemeVisuel`, `Navigation`).
-- `src/main/resources/ihm/*.fxml` — mise en page de chaque écran, stylée via `src/main/resources/css/theme.css`.
-- Les préférences utilisateur (dernier pseudo/couleur, musique, volume, fond d'écran, effets sonores) sont persistées via `java.util.prefs.Preferences` ; l'historique des parties est stocké dans une base SQLite locale (`~/.latice/historique.db`) et la partie en cours dans `~/.latice/partie_en_cours.properties`. Ce dossier peut être redirigé avec `-Dlatice.donnees=...` (les tests l'utilisent pour ne jamais toucher aux données réelles).
-
-## Historique des versions
-
-Voir [`CHANGELOG.md`](CHANGELOG.md).
-
-## Licence
-
-[MIT](LICENSE) — voir le fichier pour la note sur l'origine du projet (travail de groupe repris individuellement).
-
-## Crédits & licences des assets ajoutés
-
-- Images de fond : [Pexels](https://www.pexels.com) (licence Pexels — libres d'usage personnel et commercial).
-- Effets sonores : [Mixkit](https://mixkit.co) (licence Mixkit — libres d'usage, sans attribution obligatoire).
-
-Le détail (titre, auteur, lien) est aussi visible dans le jeu via **Menu principal → Crédits**.
+- **Changelog** : [`CHANGELOG.md`](CHANGELOG.md)
+- **Licence** : [MIT](LICENSE) — projet de groupe repris et enrichi individuellement.
+- **Assets** : fonds [Pexels](https://www.pexels.com) (licence Pexels) et sons [Mixkit](https://mixkit.co) (détail dans *Menu principal → Crédits*).
