@@ -14,7 +14,7 @@
 
 ![Écran d'accueil de Latice](docs/screenshots/accueil.png)
 
-**[⬇ Télécharger le jeu (v2.0.0)](https://github.com/sdelmart/latice/releases/latest)**
+**[⬇ Télécharger le jeu (v2.0.1)](https://github.com/sdelmart/latice/releases/latest)**
 
 </div>
 
@@ -39,20 +39,20 @@ Développé initialement en SAE 1ère année de BUT Informatique, puis entièrem
 
 | Système | Installeur natif | Archive portable |
 |---|---|---|
-| **macOS Apple Silicon** (M1, M2, M3, M4) | [`Latice-2.0.0-macos-arm64.dmg`](https://github.com/sdelmart/latice/releases/download/v2.0.0/Latice-2.0.0-macos-arm64.dmg) | [`Latice-2.0.0-macos-arm64.tar.gz`](https://github.com/sdelmart/latice/releases/download/v2.0.0/Latice-2.0.0-macos-arm64.tar.gz) |
-| **macOS Intel** | [`Latice-2.0.0-macos-x64.dmg`](https://github.com/sdelmart/latice/releases/download/v2.0.0/Latice-2.0.0-macos-x64.dmg) | [`Latice-2.0.0-macos-x64.tar.gz`](https://github.com/sdelmart/latice/releases/download/v2.0.0/Latice-2.0.0-macos-x64.tar.gz) |
-| **Windows (x64)** | [`Latice-2.0.0-windows-x64.msi`](https://github.com/sdelmart/latice/releases/download/v2.0.0/Latice-2.0.0-windows-x64.msi) | [`Latice-2.0.0-windows-x64.zip`](https://github.com/sdelmart/latice/releases/download/v2.0.0/Latice-2.0.0-windows-x64.zip) |
-| **Linux x86-64** (Ubuntu, Debian, Mint…) | [`Latice-2.0.0-linux-x64.deb`](https://github.com/sdelmart/latice/releases/download/v2.0.0/Latice-2.0.0-linux-x64.deb) | [`Latice-2.0.0-linux-x64.tar.gz`](https://github.com/sdelmart/latice/releases/download/v2.0.0/Latice-2.0.0-linux-x64.tar.gz) |
-| **Linux ARM64** | [`Latice-2.0.0-linux-arm64.deb`](https://github.com/sdelmart/latice/releases/download/v2.0.0/Latice-2.0.0-linux-arm64.deb) | [`Latice-2.0.0-linux-arm64.tar.gz`](https://github.com/sdelmart/latice/releases/download/v2.0.0/Latice-2.0.0-linux-arm64.tar.gz) |
+| **macOS Apple Silicon** (M1, M2, M3, M4) | [`Latice-2.0.1-macos-arm64.dmg`](https://github.com/sdelmart/latice/releases/download/v2.0.1/Latice-2.0.1-macos-arm64.dmg) | [`Latice-2.0.1-macos-arm64.tar.gz`](https://github.com/sdelmart/latice/releases/download/v2.0.1/Latice-2.0.1-macos-arm64.tar.gz) |
+| **macOS Intel** | [`Latice-2.0.1-macos-x64.dmg`](https://github.com/sdelmart/latice/releases/download/v2.0.1/Latice-2.0.1-macos-x64.dmg) | [`Latice-2.0.1-macos-x64.tar.gz`](https://github.com/sdelmart/latice/releases/download/v2.0.1/Latice-2.0.1-macos-x64.tar.gz) |
+| **Windows (x64)** | [`Latice-2.0.1-windows-x64.msi`](https://github.com/sdelmart/latice/releases/download/v2.0.1/Latice-2.0.1-windows-x64.msi) | [`Latice-2.0.1-windows-x64.zip`](https://github.com/sdelmart/latice/releases/download/v2.0.1/Latice-2.0.1-windows-x64.zip) |
+| **Linux x86-64** (Ubuntu, Debian, Mint…) | [`Latice-2.0.1-linux-x64.deb`](https://github.com/sdelmart/latice/releases/download/v2.0.1/Latice-2.0.1-linux-x64.deb) | [`Latice-2.0.1-linux-x64.tar.gz`](https://github.com/sdelmart/latice/releases/download/v2.0.1/Latice-2.0.1-linux-x64.tar.gz) |
+| **Linux ARM64** | [`Latice-2.0.1-linux-arm64.deb`](https://github.com/sdelmart/latice/releases/download/v2.0.1/Latice-2.0.1-linux-arm64.deb) | [`Latice-2.0.1-linux-arm64.tar.gz`](https://github.com/sdelmart/latice/releases/download/v2.0.1/Latice-2.0.1-linux-arm64.tar.gz) |
 
-Sommes de contrôle : [`SHA256SUMS.txt`](https://github.com/sdelmart/latice/releases/download/v2.0.0/SHA256SUMS.txt).
+Sommes de contrôle : [`SHA256SUMS.txt`](https://github.com/sdelmart/latice/releases/download/v2.0.1/SHA256SUMS.txt).
 
 - **macOS** : ouvrez le `.dmg` et glissez **Latice** dans *Applications*. L'application n'étant pas notarisée par Apple, si macOS indique qu'elle provient d'un développeur non identifié ou est « endommagée », lancez dans le Terminal :
   ```bash
   xattr -cr /Applications/Latice.app
   ```
 - **Windows** : lancez le `.msi` (ou extrayez le `.zip` puis ouvrez `Latice\Latice.exe`). Si Windows SmartScreen affiche un avertissement : *Informations complémentaires → Exécuter quand même*.
-- **Linux** : installez le `.deb` avec `sudo apt install ./Latice-2.0.0-linux-*.deb`, ou extrayez le `.tar.gz` puis lancez `./Latice/bin/Latice`.
+- **Linux** : installez le `.deb` avec `sudo apt install ./Latice-2.0.1-linux-*.deb`, ou extrayez le `.tar.gz` puis lancez `./Latice/bin/Latice`.
 
 ---
 

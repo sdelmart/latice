@@ -2,6 +2,11 @@
 
 Toutes les évolutions notables du projet, de la reprise après la SAE de groupe jusqu'à aujourd'hui.
 
+## 2.0.1
+
+- **Cohérence visuelle** : harmonisation du rayon des coins sur l'ensemble des boutons de l'application (`12 px` / `10 px` pour les pilules compactes) et dock d'actions ajusté.
+- **Documentation** : ajout des captures d'écran et des liens de téléchargement directs par OS dans le `README.md`.
+
 ## 2.0.0
 
 ### Interface & Identité visuelle
