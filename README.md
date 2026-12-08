@@ -12,6 +12,8 @@
 ![Java 17](https://img.shields.io/badge/Java-17%20%2F%20JavaFX%2022-orange)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
+![Écran d'accueil de Latice](docs/screenshots/accueil.png)
+
 **[⬇ Télécharger le jeu (v2.0.0)](https://github.com/sdelmart/latice/releases/latest)**
 
 </div>
@@ -19,6 +21,15 @@
 ---
 
 Développé initialement en SAE 1ère année de BUT Informatique, puis entièrement repris, modernisé et enrichi individuellement : nouvelle direction artistique **Océan Nocturne & Mosaïque Dorée**, profils avec statistiques et trophées, replays en direct, IA à 3 niveaux, mode Chrono (Blitz) et séries Best-of-3.
+
+---
+
+## Captures d'écran
+
+| | |
+|---|---|
+| ![Plateau de jeu Latice](docs/screenshots/plateau.png) | ![Écran de fin de partie et succès](docs/screenshots/fin.png) |
+| **Plateau 9×9** : HUD actif, mode Série Best-of-3, Chrono Blitz et bouton Indice | **Fin de partie** : podium animé, suivi de série et bannière de succès débloqués |
 
 ---
 
