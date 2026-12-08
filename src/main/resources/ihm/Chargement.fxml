@@ -4,8 +4,8 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ProgressBar?>
 <?import javafx.scene.layout.Region?>
-<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
 
 <StackPane xmlns="http://javafx.com/javafx/8.0.171"
            xmlns:fx="http://javafx.com/fxml/1"
@@ -15,15 +15,16 @@
     <Region fx:id="fondRegion" maxHeight="Infinity" maxWidth="Infinity" />
     <Region maxHeight="Infinity" maxWidth="Infinity" styleClass="scrim" />
 
-    <VBox alignment="CENTER" spacing="16">
+    <VBox alignment="CENTER" maxWidth="500" spacing="14" styleClass="card">
         <padding>
-            <Insets bottom="0" left="60" right="60" top="0" />
+            <Insets bottom="34" left="48" right="48" top="32" />
         </padding>
-        <Label styleClass="title-latice" text="LATICE" />
-        <Label styleClass="subtitle" text="Préparation de la partie..." />
-        <ProgressBar fx:id="progressBar" progress="0" prefWidth="420" styleClass="progress-ocean">
+        <Label styleClass="title-latice" text="LATICE" style="-fx-font-size: 54px;" />
+        <Label styleClass="title-divider" text="✦  ─────────  ✦" />
+        <Label styleClass="subtitle" text="Préparation du plateau et des tuiles..." />
+        <ProgressBar fx:id="progressBar" progress="0" prefHeight="12" prefWidth="380" styleClass="progress-ocean">
             <VBox.margin>
-                <Insets top="10" />
+                <Insets top="8" />
             </VBox.margin>
         </ProgressBar>
     </VBox>

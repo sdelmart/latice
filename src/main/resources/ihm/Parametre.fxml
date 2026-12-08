@@ -3,39 +3,112 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.CheckBox?>
-<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Slider?>
+<?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<StackPane prefHeight="440" prefWidth="360" stylesheets="@../css/theme.css" xmlns="http://javafx.com/javafx/8.0.241" xmlns:fx="http://javafx.com/fxml/1" fx:controller="latice.controleur.ControleurParametres">
+<StackPane prefHeight="640" prefWidth="560" stylesheets="@../css/theme.css" xmlns="http://javafx.com/javafx/8.0.241" xmlns:fx="http://javafx.com/fxml/1" fx:controller="latice.controleur.ControleurParametres">
     <children>
         <Region fx:id="fondRegion" maxHeight="Infinity" maxWidth="Infinity" />
         <Region maxHeight="Infinity" maxWidth="Infinity" styleClass="scrim" />
+
         <VBox alignment="CENTER" spacing="14">
             <padding>
-                <Insets bottom="24" left="24" right="24" top="20" />
+                <Insets bottom="22" left="26" right="26" top="20" />
             </padding>
-            <Label styleClass="section-label" text="PARAMÈTRES" />
-            <VBox alignment="CENTER" spacing="8">
-                <Label styleClass="label-light" text="Musique" />
-                <ComboBox fx:id="choixMusique" maxWidth="260.0" prefWidth="260.0" />
+
+            <!-- En-tête -->
+            <VBox alignment="CENTER" spacing="2">
+                <Label styleClass="panel-title" text="PARAMÈTRES" />
+                <Label styleClass="title-divider" text="✦  ───────────  ✦" />
+                <Label styleClass="subtitle" text="Personnalise ton ambiance et les règles de confort" />
             </VBox>
-            <VBox alignment="CENTER" spacing="8">
-                <Label styleClass="label-light" text="Volume" />
-                <Slider fx:id="sliderVolume" max="1" maxWidth="260.0" min="0" prefWidth="260.0" value="0.5" />
-            </VBox>
-            <CheckBox fx:id="caseEffetsSonores" styleClass="label-light" text="Effets sonores (clics, pose de tuile)" />
-            <VBox alignment="CENTER" spacing="8">
-                <Label styleClass="label-light" text="Fond d'écran" />
-                <ComboBox fx:id="choixFond" maxWidth="260.0" prefWidth="260.0" />
-            </VBox>
-            <HBox alignment="CENTER" spacing="12">
-                <Button onAction="#ouvrirRegles" styleClass="btn-secondary" text="Règles" />
-                <Button onAction="#fermerFenetre" styleClass="btn-primary" text="Fermer" />
+
+            <!-- Barre d'onglets -->
+            <HBox alignment="CENTER" maxWidth="500.0" spacing="8" styleClass="settings-tabs">
+                <Button fx:id="btnOngletAudioVisuel" maxWidth="Infinity" onAction="#afficherOngletAudioVisuel" styleClass="settings-tab, settings-tab-active" text="Audio &amp; Visuel" HBox.hgrow="ALWAYS" />
+                <Button fx:id="btnOngletJeuIA" maxWidth="Infinity" onAction="#afficherOngletJeuIA" styleClass="settings-tab" text="Jeu &amp; IA" HBox.hgrow="ALWAYS" />
+            </HBox>
+
+            <!-- Contenu des onglets -->
+            <StackPane maxWidth="500.0" VBox.vgrow="ALWAYS">
+
+                <!-- Onglet 1 : Audio & Visuel -->
+                <VBox fx:id="ongletAudioVisuel" alignment="TOP_CENTER" spacing="12">
+                    <VBox maxWidth="500.0" spacing="12" styleClass="settings-card">
+                        <Label styleClass="section-label" text="AUDIO &amp; AMBIANCE" />
+
+                        <VBox spacing="6">
+                            <Label styleClass="hud-sub" text="Piste musicale" />
+                            <HBox fx:id="conteneurMusiques" alignment="CENTER_LEFT" spacing="10" />
+                        </VBox>
+
+                        <VBox spacing="6">
+                            <HBox alignment="CENTER_LEFT" spacing="8">
+                                <Label styleClass="hud-sub" text="Volume de la musique" />
+                                <Region HBox.hgrow="ALWAYS" />
+                                <Label fx:id="labelVolumePct" styleClass="volume-badge" text="50 %" />
+                            </HBox>
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Button fx:id="btnMuet" onAction="#basculerMuet" styleClass="btn-mini-pill" text="🔊" />
+                                <Slider fx:id="sliderVolume" max="1" min="0" value="0.5" HBox.hgrow="ALWAYS" />
+                            </HBox>
+                        </VBox>
+
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <CheckBox fx:id="caseEffetsSonores" styleClass="label-light" text="Effets sonores (clics, pose de tuile, tours)" />
+                            <Region HBox.hgrow="ALWAYS" />
+                            <Button onAction="#testerEffetSonore" styleClass="btn-mini-pill" text="Tester" />
+                        </HBox>
+                    </VBox>
+
+                    <VBox maxWidth="500.0" spacing="10" styleClass="settings-card">
+                        <Label styleClass="section-label" text="FOND D'ÉCRAN" />
+                        <GridPane fx:id="grilleFonds" alignment="CENTER" hgap="10" vgap="10" />
+                    </VBox>
+                </VBox>
+
+                <!-- Onglet 2 : Jeu & IA -->
+                <VBox fx:id="ongletJeuIA" alignment="TOP_CENTER" managed="false" spacing="12" visible="false">
+                    <VBox maxWidth="500.0" spacing="12" styleClass="settings-card">
+                        <Label styleClass="section-label" text="CONFORT DE JEU" />
+                        <CheckBox fx:id="caseAidePlacement" styleClass="label-light" text="Aide au placement (illuminer les cases valides)" />
+                        <CheckBox fx:id="caseAnimations" styleClass="label-light" text="Animations (pose de tuiles, transitions, flottement)" />
+                    </VBox>
+
+                    <VBox maxWidth="500.0" spacing="12" styleClass="settings-card">
+                        <Label styleClass="section-label" text="INTELLIGENCE ARTIFICIELLE (MODE SOLO)" />
+                        <VBox spacing="6">
+                            <Label styleClass="hud-sub" text="Niveau de difficulté" />
+                            <HBox fx:id="conteneurDifficulteIA" alignment="CENTER_LEFT" spacing="8" />
+                        </VBox>
+                        <VBox spacing="6">
+                            <Label styleClass="hud-sub" text="Vitesse de jeu de l'IA" />
+                            <HBox fx:id="conteneurVitesseIA" alignment="CENTER_LEFT" spacing="8" />
+                        </VBox>
+                    </VBox>
+
+                    <VBox maxWidth="500.0" spacing="10" styleClass="settings-card">
+                        <Label styleClass="section-label" text="DONNÉES LOCALES" />
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <Button fx:id="btnViderHistorique" maxWidth="Infinity" onAction="#viderHistorique" styleClass="btn-danger-pill" text="Vider l'historique" HBox.hgrow="ALWAYS" />
+                            <Button fx:id="btnSupprimerSauvegarde" maxWidth="Infinity" onAction="#supprimerSauvegarde" styleClass="btn-danger-pill" text="Effacer la sauvegarde" HBox.hgrow="ALWAYS" />
+                        </HBox>
+                        <Label fx:id="labelStatutDonnees" managed="false" styleClass="hud-accent" visible="false" />
+                    </VBox>
+                </VBox>
+
+            </StackPane>
+
+            <!-- Actions du bas (sans bouton Règles) -->
+            <HBox alignment="CENTER" maxWidth="500.0" spacing="12">
+                <Button onAction="#reinitialiserParametres" styleClass="btn-secondary" text="Par défaut" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Button onAction="#fermerFenetre" styleClass="btn-primary" text="FERMER" />
             </HBox>
         </VBox>
     </children>

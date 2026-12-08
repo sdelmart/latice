@@ -64,6 +64,17 @@ public class Musique {
         }
     }
 
+    public void assurerLecture() {
+        if (mediaPlayer == null) {
+            demarrerAvecPreferences();
+            return;
+        }
+        MediaPlayer.Status status = mediaPlayer.getStatus();
+        if (status != MediaPlayer.Status.PLAYING && status != MediaPlayer.Status.UNKNOWN) {
+            mediaPlayer.play();
+        }
+    }
+
     public void arreterMusique() {
         if (mediaPlayer != null) {
             mediaPlayer.stop();

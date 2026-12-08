@@ -20,20 +20,26 @@ public final class EffetsSonores {
     private static final Logger LOG = LoggerFactory.getLogger(EffetsSonores.class);
 
     public enum Effet {
-        CLIC("/sons/clic.wav"),
-        POSE_TUILE("/sons/pose_tuile.wav"),
-        VICTOIRE("/sons/victoire.wav"),
-        ERREUR("/sons/erreur.wav"),
-        CHANGEMENT_TOUR("/sons/changement_tour.wav");
+        CLIC("/sons/clic.wav", 0.30),
+        POSE_TUILE("/sons/pose_tuile.wav", 0.45),
+        VICTOIRE("/sons/victoire.wav", 0.50),
+        ERREUR("/sons/erreur.wav", 0.22),
+        CHANGEMENT_TOUR("/sons/changement_tour.wav", 0.26);
 
         private final String chemin;
+        private final double volume;
 
-        Effet(String chemin) {
+        Effet(String chemin, double volume) {
             this.chemin = chemin;
+            this.volume = volume;
         }
 
         public String chemin() {
             return chemin;
+        }
+
+        public double volume() {
+            return volume;
         }
     }
 
@@ -52,7 +58,7 @@ public final class EffetsSonores {
         }
         AudioClip clip = CLIPS.computeIfAbsent(effet, EffetsSonores::charger);
         if (clip != null) {
-            clip.play();
+            clip.play(effet.volume());
         }
     }
 

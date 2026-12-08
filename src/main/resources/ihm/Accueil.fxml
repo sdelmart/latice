@@ -5,7 +5,11 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ListView?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.Region?>
@@ -21,64 +25,166 @@
       <StackPane fx:id="conteneurPanneaux" maxHeight="650.0" maxWidth="900.0" prefHeight="650.0" prefWidth="900.0">
          <children>
 
-            <!-- Écran-titre / menu principal -->
-            <BorderPane fx:id="panneauMenu" maxHeight="650.0" maxWidth="900.0">
-               <top>
-                  <VBox alignment="CENTER" BorderPane.alignment="CENTER">
-                     <BorderPane.margin>
-                        <Insets top="40.0" />
-                     </BorderPane.margin>
+            <!-- Écran-titre / menu principal façon jeu de plateau -->
+            <HBox fx:id="panneauMenu" alignment="CENTER" maxHeight="650.0" maxWidth="900.0" spacing="42.0">
+               <padding>
+                  <Insets bottom="30.0" left="48.0" right="48.0" top="30.0" />
+               </padding>
+               <children>
+                  <!-- Colonne gauche : Blason & Mosaïque Latice -->
+                  <VBox alignment="CENTER" prefWidth="400.0" spacing="14.0">
                      <children>
-                        <Label styleClass="title-latice" text="LATICE" />
-                        <Label styleClass="subtitle" text="Un jeu de tuiles, de stratégie et de mer">
+                        <VBox alignment="CENTER" spacing="2.0">
+                           <children>
+                              <Label styleClass="hero-eyebrow" text="ÉDITION OCÉAN" />
+                              <Label styleClass="title-latice" text="LATICE" />
+                              <Label styleClass="title-divider" text="✦  ───────────  ✦" />
+                              <Label styleClass="subtitle" text="Un jeu de tuiles, de stratégie et de mer">
+                                 <VBox.margin>
+                                    <Insets top="2.0" />
+                                 </VBox.margin>
+                              </Label>
+                           </children>
+                        </VBox>
+
+                        <!-- Mini-plateau mosaïque 3x3 avec vraies tuiles du jeu -->
+                        <StackPane maxHeight="-Infinity" maxWidth="-Infinity" styleClass="hero-mosaic-frame">
+                           <VBox.margin>
+                              <Insets top="6.0" />
+                           </VBox.margin>
+                           <children>
+                              <GridPane fx:id="heroMosaicGrid" alignment="CENTER" hgap="5.0" styleClass="hero-mosaic-grid" vgap="5.0">
+                                 <children>
+                                    <ImageView fitHeight="56.0" fitWidth="56.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                       <image><Image url="@../images/img_Latice/img/bg_sun.png" /></image>
+                                    </ImageView>
+                                    <ImageView fitHeight="56.0" fitWidth="56.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                       <image><Image url="@../images/img_Latice/img/fleur_bleu.png" /></image>
+                                    </ImageView>
+                                    <ImageView fitHeight="56.0" fitWidth="56.0" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                                       <image><Image url="@../images/img_Latice/img/bg_sun.png" /></image>
+                                    </ImageView>
+
+                                    <ImageView fitHeight="56.0" fitWidth="56.0" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                                       <image><Image url="@../images/img_Latice/img/oiseau_rouge.png" /></image>
+                                    </ImageView>
+                                    <ImageView fitHeight="56.0" fitWidth="56.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                       <image><Image url="@../images/img_Latice/img/bg_moon.png" /></image>
+                                    </ImageView>
+                                    <ImageView fitHeight="56.0" fitWidth="56.0" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                                       <image><Image url="@../images/img_Latice/img/tortue_vert.png" /></image>
+                                    </ImageView>
+
+                                    <ImageView fitHeight="56.0" fitWidth="56.0" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                                       <image><Image url="@../images/img_Latice/img/bg_sun.png" /></image>
+                                    </ImageView>
+                                    <ImageView fitHeight="56.0" fitWidth="56.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                                       <image><Image url="@../images/img_Latice/img/dauphin_cyan.png" /></image>
+                                    </ImageView>
+                                    <ImageView fitHeight="56.0" fitWidth="56.0" GridPane.columnIndex="2" GridPane.rowIndex="2">
+                                       <image><Image url="@../images/img_Latice/img/bg_sun.png" /></image>
+                                    </ImageView>
+                                 </children>
+                              </GridPane>
+                           </children>
+                        </StackPane>
+
+                        <HBox alignment="CENTER" spacing="8.0">
                            <VBox.margin>
                               <Insets top="4.0" />
                            </VBox.margin>
-                        </Label>
-                     </children>
-                  </VBox>
-               </top>
-               <center>
-                  <VBox alignment="CENTER" spacing="12.0" BorderPane.alignment="CENTER">
-                     <children>
-                        <Button fx:id="boutonContinuer" managed="false" onAction="#continuerPartie" styleClass="btn-menu" text="CONTINUER" visible="false" />
-                        <Button onAction="#afficherPanneauNouvellePartie" styleClass="btn-menu" text="JOUER" />
-                        <Button onAction="#afficherPanneauProfils" styleClass="btn-menu" text="PROFILS" />
-                        <Button onAction="#ouvrirReglesAccueil" styleClass="btn-menu" text="RÈGLES DU JEU" />
-                        <Button fx:id="boutonParametresAccueil" onAction="#ouvrirParametresAccueil" styleClass="btn-menu" text="PARAMÈTRES" />
-                        <Button onAction="#afficherPanneauCredits" styleClass="btn-menu" text="CRÉDITS" />
-                        <Button onAction="#quitterApplication" styleClass="btn-menu, btn-menu-quitter" text="Quitter">
-                           <VBox.margin>
-                              <Insets top="10.0" />
-                           </VBox.margin>
-                        </Button>
-                     </children>
-                  </VBox>
-               </center>
-               <bottom>
-                  <Region prefHeight="40.0" BorderPane.alignment="CENTER" />
-               </bottom>
-            </BorderPane>
-
-            <!-- Nouvelle partie -->
-            <VBox fx:id="panneauNouvellePartie" alignment="CENTER" maxHeight="650.0" maxWidth="900.0" spacing="20.0" visible="false">
-               <children>
-                  <Label styleClass="panel-title" text="NOUVELLE PARTIE" />
-                  <VBox alignment="CENTER" maxWidth="420.0" spacing="18.0" styleClass="card">
-                     <padding>
-                        <Insets bottom="28.0" left="32.0" right="32.0" top="26.0" />
-                     </padding>
-                     <children>
-                        <HBox alignment="CENTER" spacing="10.0">
                            <children>
-                              <Button fx:id="boutonMode2Joueurs" onAction="#choisirMode2Joueurs" styleClass="btn-secondary, swatch-selectionne" text="2 joueurs" />
-                              <Button fx:id="boutonModeSolo" onAction="#choisirModeSolo" styleClass="btn-secondary" text="Solo (vs IA)" />
+                              <Label styleClass="hero-pill" text="Plateau 9×9" />
+                              <Label styleClass="hero-pill" text="Solo IA &amp; 2 Joueurs" />
+                              <Label styleClass="hero-pill" text="Sauvegarde auto" />
                            </children>
                         </HBox>
+                     </children>
+                  </VBox>
+
+                  <!-- Colonne droite : Panneau Menu Principal -->
+                  <VBox alignment="CENTER" maxWidth="330.0" prefWidth="330.0" spacing="10.0" styleClass="menu-panel">
+                     <children>
+                        <Label styleClass="menu-header-label" text="MENU PRINCIPAL" />
+                        <Region maxHeight="1.0" prefHeight="1.0" styleClass="menu-divider" />
+                        <Button fx:id="boutonContinuer" managed="false" onAction="#continuerPartie" styleClass="btn-menu, btn-menu-continue" text="CONTINUER" visible="false">
+                           <graphic>
+                              <Label styleClass="menu-glyph-dark" text="▶" />
+                           </graphic>
+                        </Button>
+                        <Button onAction="#afficherPanneauNouvellePartie" styleClass="btn-menu, btn-menu-accent" text="JOUER">
+                           <graphic>
+                              <Label styleClass="menu-glyph" text="✦" />
+                           </graphic>
+                        </Button>
+                        <Button onAction="#afficherPanneauProfils" styleClass="btn-menu" text="PROFILS">
+                           <graphic>
+                              <Label styleClass="menu-glyph" text="♛" />
+                           </graphic>
+                        </Button>
+                        <Button onAction="#afficherPanneauReplays" styleClass="btn-menu" text="REPLAYS">
+                           <graphic>
+                              <Label styleClass="menu-glyph" text="▶" />
+                           </graphic>
+                        </Button>
+                        <Button onAction="#ouvrirReglesAccueil" styleClass="btn-menu" text="RÈGLES DU JEU">
+                           <graphic>
+                              <Label styleClass="menu-glyph" text="❖" />
+                           </graphic>
+                        </Button>
+                        <Button fx:id="boutonParametresAccueil" onAction="#ouvrirParametresAccueil" styleClass="btn-menu" text="PARAMÈTRES">
+                           <graphic>
+                              <Label styleClass="menu-glyph" text="⚙" />
+                           </graphic>
+                        </Button>
+                        <Button onAction="#afficherPanneauCredits" styleClass="btn-menu" text="CRÉDITS">
+                           <graphic>
+                              <Label styleClass="menu-glyph" text="✧" />
+                           </graphic>
+                        </Button>
+                        <Region maxHeight="1.0" prefHeight="1.0" styleClass="menu-divider">
+                           <VBox.margin>
+                              <Insets top="4.0" />
+                           </VBox.margin>
+                        </Region>
+                        <Button onAction="#quitterApplication" styleClass="btn-menu, btn-menu-quitter" text="Quitter" />
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+
+            <!-- Nouvelle partie -->
+            <VBox fx:id="panneauNouvellePartie" alignment="CENTER" maxHeight="650.0" maxWidth="900.0" spacing="14.0" visible="false">
+               <children>
+                  <VBox alignment="CENTER" spacing="2.0">
+                     <children>
+                        <Label styleClass="panel-title" text="NOUVELLE PARTIE" />
+                        <Label styleClass="title-divider" text="✦  ───────────  ✦" />
+                     </children>
+                  </VBox>
+                  <VBox alignment="CENTER" maxWidth="450.0" spacing="16.0" styleClass="card">
+                     <padding>
+                        <Insets bottom="26.0" left="34.0" right="34.0" top="24.0" />
+                     </padding>
+                     <children>
+                        <VBox alignment="CENTER" spacing="8.0">
+                           <children>
+                              <Label styleClass="section-label" text="MODE DE JEU" />
+                              <HBox alignment="CENTER" spacing="12.0">
+                                 <children>
+                                    <Button fx:id="boutonMode2Joueurs" minWidth="140.0" onAction="#choisirMode2Joueurs" styleClass="btn-secondary, swatch-selectionne" text="2 joueurs" />
+                                    <Button fx:id="boutonModeSolo" minWidth="140.0" onAction="#choisirModeSolo" styleClass="btn-secondary" text="Solo (vs IA)" />
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+                        <Region maxHeight="1.0" prefHeight="1.0" styleClass="menu-divider" />
                         <VBox spacing="8.0">
                            <children>
+                              <Label styleClass="section-label" text="JOUEUR 1" />
+                              <HBox fx:id="pucesProfilsJ1" alignment="CENTER_LEFT" spacing="6.0" />
                               <TextField fx:id="nomJoueur1" promptText="Nom du Joueur 1" styleClass="text-field-dark" />
-                              <HBox fx:id="swatchesJoueur1" alignment="CENTER" spacing="8.0">
+                              <HBox fx:id="swatchesJoueur1" alignment="CENTER" spacing="10.0">
                                  <VBox.margin>
                                     <Insets top="2.0" />
                                  </VBox.margin>
@@ -87,11 +193,31 @@
                         </VBox>
                         <VBox fx:id="blocJoueur2" spacing="8.0">
                            <children>
+                              <Label styleClass="section-label" text="JOUEUR 2" />
+                              <HBox fx:id="pucesProfilsJ2" alignment="CENTER_LEFT" spacing="6.0" />
                               <TextField fx:id="nomJoueur2" promptText="Nom du Joueur 2" styleClass="text-field-dark" />
-                              <HBox fx:id="swatchesJoueur2" alignment="CENTER" spacing="8.0">
+                              <HBox fx:id="swatchesJoueur2" alignment="CENTER" spacing="10.0">
                                  <VBox.margin>
                                     <Insets top="2.0" />
                                  </VBox.margin>
+                              </HBox>
+                           </children>
+                        </VBox>
+                        <VBox alignment="CENTER" spacing="8.0">
+                           <children>
+                              <Label styleClass="section-label" text="FORMAT &amp; CHRONO (BLITZ)" />
+                              <HBox alignment="CENTER" spacing="8.0">
+                                 <children>
+                                    <Button fx:id="boutonFormatSimple" minWidth="128.0" onAction="#choisirFormatSimple" styleClass="btn-mini-pill, option-pill-active" text="Partie simple" />
+                                    <Button fx:id="boutonFormatBo3" minWidth="128.0" onAction="#choisirFormatBo3" styleClass="btn-mini-pill" text="Série (Best-of-3)" />
+                                 </children>
+                              </HBox>
+                              <HBox alignment="CENTER" spacing="8.0">
+                                 <children>
+                                    <Button fx:id="boutonChronoOff" minWidth="108.0" onAction="#choisirChronoOff" styleClass="btn-mini-pill, option-pill-active" text="Sans chrono" />
+                                    <Button fx:id="boutonChrono20" minWidth="88.0" onAction="#choisirChrono20" styleClass="btn-mini-pill" text="20 sec" />
+                                    <Button fx:id="boutonChrono30" minWidth="88.0" onAction="#choisirChrono30" styleClass="btn-mini-pill" text="30 sec" />
+                                 </children>
                               </HBox>
                            </children>
                         </VBox>
@@ -103,32 +229,166 @@
                </children>
             </VBox>
 
-            <!-- Profils / historique -->
-            <VBox fx:id="panneauProfils" alignment="CENTER" maxHeight="650.0" maxWidth="900.0" spacing="18.0" visible="false">
+            <!-- Profils joueurs (créer / modifier / supprimer) -->
+            <VBox fx:id="panneauProfils" alignment="CENTER" maxHeight="650.0" maxWidth="900.0" spacing="14.0" visible="false">
                <children>
-                  <Label styleClass="panel-title" text="HISTORIQUE DES PARTIES" />
-                  <ListView fx:id="listeHistorique" maxHeight="420.0" maxWidth="560.0" prefHeight="420.0" prefWidth="560.0" styleClass="list-view-ocean" />
+                  <VBox alignment="CENTER" spacing="2.0">
+                     <children>
+                        <Label styleClass="panel-title" text="PROFILS JOUEURS" />
+                        <Label styleClass="title-divider" text="✦  ───────────  ✦" />
+                        <Label styleClass="subtitle" text="Crée ton profil ou modifie ton pseudo et ta couleur préférée" />
+                     </children>
+                  </VBox>
+                  <HBox alignment="CENTER" maxWidth="720.0" spacing="18.0">
+                     <children>
+                        <!-- Liste des profils existants -->
+                        <VBox prefWidth="310.0" spacing="10.0" styleClass="card">
+                           <padding>
+                              <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+                           </padding>
+                           <children>
+                              <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                 <children>
+                                    <Label styleClass="section-label" text="MES PROFILS" />
+                                    <Region HBox.hgrow="ALWAYS" />
+                                    <Button onAction="#nouveauProfil" styleClass="btn-mini-pill" text="+ Nouveau" />
+                                 </children>
+                              </HBox>
+                              <ListView fx:id="listeProfils" prefHeight="290.0" styleClass="list-view-ocean" />
+                           </children>
+                        </VBox>
+
+                        <!-- Formulaire création / modification -->
+                        <VBox alignment="CENTER" prefWidth="370.0" spacing="14.0" styleClass="card">
+                           <padding>
+                              <Insets bottom="22.0" left="24.0" right="24.0" top="20.0" />
+                           </padding>
+                           <children>
+                              <Label fx:id="labelTitreFormProfil" styleClass="section-label" text="CRÉER UN PROFIL" />
+                              <VBox spacing="6.0" maxWidth="310.0">
+                                 <children>
+                                    <Label styleClass="hud-sub" text="Pseudo" />
+                                    <TextField fx:id="champNomProfil" promptText="Ex : Scott" styleClass="text-field-dark" />
+                                 </children>
+                              </VBox>
+                              <VBox alignment="CENTER" spacing="8.0">
+                                 <children>
+                                    <Label styleClass="hud-sub" text="Couleur préférée" />
+                                    <HBox fx:id="swatchesProfil" alignment="CENTER" spacing="10.0" />
+                                 </children>
+                              </VBox>
+                              <Label fx:id="labelStatutProfil" managed="false" styleClass="hud-accent" visible="false" />
+                              <VBox fx:id="blocStatsProfil" alignment="CENTER" managed="false" maxWidth="330.0" spacing="6.0" styleClass="credit-tile" visible="false">
+                                 <children>
+                                    <Label styleClass="section-label" text="STATISTIQUES &amp; TROPHÉES" />
+                                    <Label fx:id="labelStatsProfilLigne1" styleClass="hud-label" text="0 partie • 0 victoire (0 %)" />
+                                    <Label fx:id="labelStatsProfilLigne2" styleClass="hud-sub" text="Record : 0 pts • Série : 0" />
+                                    <FlowPane fx:id="grilleSuccesProfil" alignment="CENTER" hgap="6.0" prefWrapLength="300.0" vgap="6.0" />
+                                 </children>
+                              </VBox>
+                              <HBox alignment="CENTER" spacing="10.0">
+                                 <children>
+                                    <Button fx:id="boutonEnregistrerProfil" onAction="#enregistrerProfil" styleClass="btn-primary" text="ENREGISTRER" />
+                                    <Button fx:id="boutonSupprimerProfil" disable="true" onAction="#supprimerProfilSelectionne" styleClass="btn-danger-pill" text="Supprimer" />
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
                   <Button onAction="#afficherPanneauMenu" styleClass="btn-secondary" text="← Retour" />
+               </children>
+            </VBox>
+
+            <!-- Replays (voir / renommer / supprimer) -->
+            <VBox fx:id="panneauReplays" alignment="CENTER" maxHeight="650.0" maxWidth="900.0" spacing="14.0" visible="false">
+               <children>
+                  <VBox alignment="CENTER" spacing="2.0">
+                     <children>
+                        <Label styleClass="panel-title" text="REPLAYS" />
+                        <Label styleClass="title-divider" text="✦  ───────────  ✦" />
+                        <Label styleClass="subtitle" text="Revois tes parties en direct, renomme-les ou supprime-les" />
+                     </children>
+                  </VBox>
+                  <VBox alignment="CENTER" maxWidth="690.0" styleClass="card">
+                     <padding>
+                        <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+                     </padding>
+                     <children>
+                        <ListView fx:id="listeHistorique" maxHeight="360.0" maxWidth="658.0" prefHeight="360.0" prefWidth="658.0" styleClass="list-view-ocean" />
+                     </children>
+                  </VBox>
+                  <HBox alignment="CENTER" spacing="12.0">
+                     <children>
+                        <Button onAction="#afficherPanneauMenu" styleClass="btn-secondary" text="← Retour" />
+                        <Button fx:id="boutonRevoirPartie" disable="true" onAction="#revoirPartieSelectionnee" styleClass="btn-primary" text="▶ REVOIR" />
+                        <Button fx:id="boutonRenommerReplay" disable="true" onAction="#renommerReplaySelectionne" styleClass="btn-secondary" text="✎ Renommer" />
+                        <Button fx:id="boutonSupprimerReplay" disable="true" onAction="#supprimerReplaySelectionne" styleClass="btn-danger-pill" text="Supprimer" />
+                     </children>
+                  </HBox>
                </children>
             </VBox>
 
             <!-- Crédits -->
             <VBox fx:id="panneauCredits" alignment="CENTER" maxHeight="650.0" maxWidth="900.0" spacing="14.0" visible="false">
                <children>
-                  <Label styleClass="panel-title" text="CRÉDITS" />
-                  <VBox alignment="CENTER" maxWidth="480.0" spacing="10.0" styleClass="card">
+                  <VBox alignment="CENTER" spacing="2.0">
+                     <children>
+                        <Label styleClass="panel-title" text="CRÉDITS" />
+                        <Label styleClass="title-divider" text="✦  ───────────  ✦" />
+                     </children>
+                  </VBox>
+                  <VBox alignment="CENTER" maxWidth="560.0" spacing="16.0" styleClass="card">
                      <padding>
-                        <Insets bottom="28.0" left="32.0" right="32.0" top="26.0" />
+                        <Insets bottom="26.0" left="30.0" right="30.0" top="24.0" />
                      </padding>
                      <children>
-                        <Label styleClass="label-light" text="Projet Latice" style="-fx-font-size: 18px; -fx-font-weight: bold;" />
-                        <Label styleClass="subtitle" text="SAE 1ère année — BUT Informatique" wrapText="true" />
-                        <Label styleClass="label-light" text="Technologies : Java, JavaFX, Maven" wrapText="true">
-                           <VBox.margin>
-                              <Insets top="12.0" />
-                           </VBox.margin>
-                        </Label>
-                        <Label styleClass="label-light" text="Images : Pexels (licence libre) — Sons : Mixkit (licence libre)" wrapText="true" />
+                        <HBox alignment="CENTER" spacing="14.0">
+                           <children>
+                              <ImageView fitHeight="48.0" fitWidth="48.0">
+                                 <image><Image url="@../images/img_Latice/img/bg_moon.png" /></image>
+                              </ImageView>
+                              <VBox alignment="CENTER_LEFT" spacing="2.0">
+                                 <children>
+                                    <Label styleClass="hud-player-name" style="-fx-font-size: 22px;" text="Latice — Édition Océan" />
+                                    <Label styleClass="subtitle" text="SAE 1ère année BUT Informatique • Repris et enrichi" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                        <Region maxHeight="1.0" prefHeight="1.0" styleClass="menu-divider" />
+                        <HBox alignment="CENTER" spacing="12.0">
+                           <children>
+                              <VBox alignment="CENTER_LEFT" prefWidth="240.0" spacing="4.0" styleClass="credit-tile">
+                                 <children>
+                                    <Label styleClass="rule-card-title" text="Moteur &amp; Interface" />
+                                    <Label styleClass="rule-card-body" text="Java 17 • JavaFX 22 • Maven • SQLite" wrapText="true" />
+                                 </children>
+                              </VBox>
+                              <VBox alignment="CENTER_LEFT" prefWidth="240.0" spacing="4.0" styleClass="credit-tile">
+                                 <children>
+                                    <Label styleClass="rule-card-title" text="Qualité &amp; Tests" />
+                                    <Label styleClass="rule-card-body" text="JUnit 5 • TestFX • JaCoCo • SpotBugs" wrapText="true" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                        <HBox alignment="CENTER" spacing="12.0">
+                           <children>
+                              <VBox alignment="CENTER_LEFT" prefWidth="240.0" spacing="4.0" styleClass="credit-tile">
+                                 <children>
+                                    <Label styleClass="rule-card-title" text="Visuels &amp; Fonds" />
+                                    <Label styleClass="rule-card-body" text="Tuiles Latice • Photos Pexels (licence libre)" wrapText="true" />
+                                 </children>
+                              </VBox>
+                              <VBox alignment="CENTER_LEFT" prefWidth="240.0" spacing="4.0" styleClass="credit-tile">
+                                 <children>
+                                    <Label styleClass="rule-card-title" text="Audio &amp; Ambiance" />
+                                    <Label styleClass="rule-card-body" text="Musiques d'ambiance • Effets Mixkit (licence libre)" wrapText="true" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
                      </children>
                   </VBox>
                   <Button onAction="#afficherPanneauMenu" styleClass="btn-secondary" text="← Retour" />

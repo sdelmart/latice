@@ -9,630 +9,218 @@
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
 
-<StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1000.0" stylesheets="@../css/theme.css" xmlns="http://javafx.com/javafx/8.0.241" xmlns:fx="http://javafx.com/fxml/1" fx:controller="latice.controleur.ControleurDeJeu">
- <children>
- <Region fx:id="fondRegion" maxHeight="Infinity" maxWidth="Infinity" />
- <Region maxHeight="Infinity" maxWidth="Infinity" styleClass="scrim" />
- <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1000.0">
-   <top>
-  <Pane maxHeight="90.0" prefHeight="90.0" prefWidth="1000.0" BorderPane.alignment="CENTER">
-    <BorderPane.margin>
-      <Insets />
-    </BorderPane.margin>
-    <children>
-      <VBox alignment="TOP_CENTER" maxHeight="100.0" prefHeight="0.0" prefWidth="1000.0" spacing="5.0">
-        <HBox alignment="CENTER" maxWidth="1000.0" prefHeight="58.0" prefWidth="1000.0" spacing="20.0" style="-fx-font-weight: bold;">
-          <children>
-            <Label fx:id="labelToursJoueur1" alignment="CENTER_RIGHT" contentDisplay="CENTER" prefHeight="58.0" prefWidth="124.0" style="-fx-font-size: 26px;" styleClass="hud-accent" text="Tours: 10" />
-            <Label fx:id="labelJoueur1" alignment="CENTER_RIGHT" prefHeight="58.0" prefWidth="280.0" style="-fx-font-size: 40px;" styleClass="hud-label" text="Joueur 1">
-              <font>
-                <Font name="System Bold" size="12.0" />
-              </font>
-            </Label>
-            <Label alignment="CENTER" style="-fx-font-size: 40px;" styleClass="hud-accent" text="VS" />
-            <Label fx:id="labelJoueur2" prefHeight="58.0" prefWidth="280.0" style="-fx-font-size: 40px;" styleClass="hud-label" text="Joueur 2" />
-            <Label fx:id="labelToursJoueur2" contentDisplay="CENTER" prefHeight="58.0" prefWidth="124.0" style="-fx-font-size: 26px;" styleClass="hud-accent" text="Tours: 10">
-              <HBox.margin>
-                <Insets />
-              </HBox.margin>
-            </Label>
-          </children>
-        </HBox>
-        <HBox alignment="CENTER" maxWidth="1000.0" prefHeight="30.0" prefWidth="1000.0" spacing="20.0">
-          <children>
-            <VBox alignment="CENTER" prefHeight="56.0" prefWidth="240.0">
-              <Label fx:id="labelPointsJoueur1" alignment="CENTER" prefHeight="30.0" prefWidth="124.0" style="-fx-font-size: 20px;" styleClass="hud-label" text="Points: 0" />
-              <Label fx:id="labelActionsJoueur1" alignment="CENTER" prefHeight="26.0" prefWidth="213.0" style="-fx-font-size: 16px;" styleClass="hud-label" text="Actions Supplementaires: 0" />
-            </VBox>
-            <Label prefHeight="30.0" prefWidth="170.0">
-                        <HBox.margin>
-                           <Insets />
-                        </HBox.margin></Label>
-              <Label fx:id="labelTourActuel" alignment="CENTER" prefHeight="30.0" prefWidth="233.0" style="-fx-font-size: 20px;" styleClass="hud-accent" text="Tour de Joueur 1" />
-            <Label prefHeight="30.0" prefWidth="143.0">
-                        <HBox.margin>
-                           <Insets left="50.0" />
-                        </HBox.margin></Label>
-            <VBox alignment="CENTER" prefHeight="56.0" prefWidth="244.0">
-              <Label fx:id="labelPointsJoueur2" alignment="CENTER" prefHeight="30.0" prefWidth="124.0" style="-fx-font-size: 20px;" styleClass="hud-label" text="Points: 0" />
-              <Label fx:id="labelActionsJoueur2" alignment="CENTER" prefHeight="26.0" prefWidth="212.0" style="-fx-font-size: 16px;" styleClass="hud-label" text="Actions Supplementaires: 0" />
-            </VBox>
-          </children>
-        </HBox>
-      </VBox>
-    </children>
-  </Pane>
-</top>
+<StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="820.0" prefWidth="1020.0" stylesheets="@../css/theme.css" xmlns="http://javafx.com/javafx/8.0.241" xmlns:fx="http://javafx.com/fxml/1" fx:controller="latice.controleur.ControleurDeJeu">
+   <children>
+      <Region fx:id="fondRegion" maxHeight="Infinity" maxWidth="Infinity" />
+      <Region maxHeight="Infinity" maxWidth="Infinity" styleClass="scrim" />
 
-   <center>
-	<GridPane fx:id="gridPaneCentral" alignment="CENTER" gridLinesVisible="true" maxHeight="590.0" maxWidth="590.0" prefHeight="580.0" prefWidth="580.0" style="-fx-grid-lines-color: black;" BorderPane.alignment="CENTER">
-        <columnConstraints>
-            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-        </columnConstraints>
-        <rowConstraints>
-          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-        </rowConstraints>
-         <BorderPane.margin>
-            <Insets left="10.0" right="10.0" />
-         </BorderPane.margin>
-         <children>
-            <ImageView fitHeight="65.0" fitWidth="65.0" layoutX="53.0" layoutY="53.0" GridPane.columnIndex="1">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="2">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.rowIndex="1">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="2" GridPane.rowIndex="1">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.rowIndex="2">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="3" GridPane.rowIndex="2">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.rowIndex="3">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="1" GridPane.rowIndex="3">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="1" GridPane.rowIndex="4">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="2" GridPane.rowIndex="3">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="3" GridPane.rowIndex="3">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="3">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="3" GridPane.rowIndex="1">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.rowIndex="5">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="4" GridPane.rowIndex="1">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="4" GridPane.rowIndex="2">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="4" GridPane.rowIndex="3">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="2" GridPane.rowIndex="4">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="63.0" GridPane.columnIndex="3" GridPane.rowIndex="4">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="1" GridPane.rowIndex="5">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="2" GridPane.rowIndex="5">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.rowIndex="6">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="5" GridPane.rowIndex="1">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="5">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="5" GridPane.rowIndex="2">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="6">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="6" GridPane.rowIndex="1">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="7">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="7" GridPane.rowIndex="2">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="5" GridPane.rowIndex="3">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="5" GridPane.rowIndex="4">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="5" GridPane.rowIndex="5">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="4" GridPane.rowIndex="5">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="3" GridPane.rowIndex="5">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="6" GridPane.rowIndex="3">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="8" GridPane.rowIndex="1">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="8" GridPane.rowIndex="3">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="7" GridPane.rowIndex="3">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="8" GridPane.rowIndex="2">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="1" GridPane.rowIndex="6">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.rowIndex="7">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="6" GridPane.rowIndex="4">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="7" GridPane.rowIndex="4">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="6" GridPane.rowIndex="5">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="7" GridPane.rowIndex="5">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="8" GridPane.rowIndex="5">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="2" GridPane.rowIndex="7">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="1" GridPane.rowIndex="8">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="3" GridPane.rowIndex="6">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="4" GridPane.rowIndex="6">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="5" GridPane.rowIndex="6">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="3" GridPane.rowIndex="7">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="4" GridPane.rowIndex="7">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="5" GridPane.rowIndex="7">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="7" GridPane.rowIndex="8">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="7" GridPane.rowIndex="6">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="8" GridPane.rowIndex="6">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="6" GridPane.rowIndex="7">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="2" GridPane.rowIndex="8">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="3" GridPane.rowIndex="8">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="5" GridPane.rowIndex="8">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="6" GridPane.rowIndex="8">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="8" GridPane.rowIndex="7">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sea.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sun.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="2" GridPane.rowIndex="2">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sun.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.rowIndex="4">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sun.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="2" GridPane.rowIndex="6">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sun.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="1" GridPane.rowIndex="7">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sun.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.rowIndex="8">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sun.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="4">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sun.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="4" GridPane.rowIndex="8">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sun.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="6" GridPane.rowIndex="2">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sun.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="7" GridPane.rowIndex="1">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sun.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="8">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sun.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="8" GridPane.rowIndex="4">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sun.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="6" GridPane.rowIndex="6">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sun.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="7" GridPane.rowIndex="7">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sun.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" GridPane.columnIndex="8" GridPane.rowIndex="8">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sun.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_sun.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="65.0" fitWidth="65.0" nodeOrientation="RIGHT_TO_LEFT" GridPane.columnIndex="4" GridPane.rowIndex="4">
-               <image>
-                  <Image url="@../images/img_Latice/img/bg_moon.png" />
-               </image>
-            </ImageView>
-         </children>
-      </GridPane>
-      
-   </center>
-   <left>
-      <HBox prefHeight="434.0" prefWidth="114.0" BorderPane.alignment="CENTER">
-         <children>
-            <GridPane fx:id="rack1" alignment="CENTER" gridLinesVisible="true" maxHeight="500.0" maxWidth="130.0" prefHeight="500.0" prefWidth="130.0">
-               <columnConstraints>
-                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-               </columnConstraints>
-               <rowConstraints>
-                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-               </rowConstraints>
-               <HBox.margin>
-                  <Insets />
-               </HBox.margin>
+      <BorderPane prefHeight="820.0" prefWidth="1020.0">
+
+         <!-- HUD supérieur : cartes joueurs + médaillon tour -->
+         <top>
+            <HBox alignment="CENTER" spacing="16.0" styleClass="hud-bar" BorderPane.alignment="CENTER">
                <children>
-                  <ImageView fitHeight="102.0" fitWidth="115.0" GridPane.rowIndex="4">
-                     <image>
-                        <Image url="@../images/img_Latice/img/bg_sea.png" />
-                     </image>
-                  </ImageView>
-                  <ImageView fitHeight="102.0" fitWidth="115.0" GridPane.rowIndex="3">
-                     <image>
-                        <Image url="@../images/img_Latice/img/bg_sea.png" />
-                     </image>
-                  </ImageView>
-                  <ImageView fitHeight="102.0" fitWidth="115.0" GridPane.rowIndex="2">
-                     <image>
-                        <Image url="@../images/img_Latice/img/bg_sea.png" />
-                     </image>
-                  </ImageView>
-                  <ImageView fitHeight="102.0" fitWidth="115.0" GridPane.rowIndex="1">
-                     <image>
-                        <Image url="@../images/img_Latice/img/bg_sea.png" />
-                     </image>
-                  </ImageView>
-                  <ImageView fitHeight="102.0" fitWidth="115.0">
-                     <image>
-                        <Image url="@../images/img_Latice/img/bg_sea.png" />
-                     </image>
-                  </ImageView>
+                  <VBox fx:id="carteHudJoueur1" alignment="CENTER_LEFT" maxWidth="310.0" prefWidth="310.0" spacing="3.0" styleClass="hud-player-card">
+                     <children>
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                           <children>
+                              <Label fx:id="labelJoueur1" maxWidth="195.0" styleClass="hud-player-name" text="Joueur 1" HBox.hgrow="ALWAYS" />
+                              <Region HBox.hgrow="ALWAYS" />
+                              <Label fx:id="labelToursJoueur1" styleClass="hud-accent" text="Tours : 10" />
+                           </children>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="14.0">
+                           <children>
+                              <Label fx:id="labelPointsJoueur1" styleClass="hud-label" text="Points: 0" />
+                              <Label fx:id="labelActionsJoueur1" styleClass="hud-sub" text="Actions supplémentaires: 0" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+
+                  <VBox alignment="CENTER" minWidth="210.0" spacing="2.0" styleClass="hud-center-badge">
+                     <children>
+                        <Label styleClass="hud-vs" text="✦  VS  ✦" />
+                        <Label fx:id="labelSerie" managed="false" styleClass="serie-badge" text="Série 0 - 0 (Bo3)" visible="false" />
+                        <Label fx:id="labelTourActuel" alignment="CENTER" styleClass="hud-accent" text="Tour de Joueur 1" />
+                        <Label fx:id="labelChrono" managed="false" styleClass="chrono-badge" text="⏱ 20s" visible="false" />
+                     </children>
+                  </VBox>
+
+                  <VBox fx:id="carteHudJoueur2" alignment="CENTER_RIGHT" maxWidth="310.0" prefWidth="310.0" spacing="3.0" styleClass="hud-player-card">
+                     <children>
+                        <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                           <children>
+                              <Label fx:id="labelToursJoueur2" styleClass="hud-accent" text="Tours : 10" />
+                              <Region HBox.hgrow="ALWAYS" />
+                              <Label fx:id="labelJoueur2" alignment="CENTER_RIGHT" maxWidth="195.0" styleClass="hud-player-name" text="Joueur 2" />
+                           </children>
+                        </HBox>
+                        <HBox alignment="CENTER_RIGHT" spacing="14.0">
+                           <children>
+                              <Label fx:id="labelActionsJoueur2" styleClass="hud-sub" text="Actions supplémentaires: 0" />
+                              <Label fx:id="labelPointsJoueur2" styleClass="hud-label" text="Points: 0" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
                </children>
-            </GridPane>
-         </children>
-         <BorderPane.margin>
-            <Insets left="40.0" top="75.0" />
-         </BorderPane.margin>
-      </HBox>
-   </left>
-   <right>
-      <HBox prefHeight="434.0" prefWidth="114.0" BorderPane.alignment="CENTER">
-         <children>
-            <GridPane fx:id="rack2" alignment="CENTER" gridLinesVisible="true" maxHeight="500.0" maxWidth="130.0" prefHeight="500.0" prefWidth="130.0">
-               <columnConstraints>
-                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-               </columnConstraints>
-               <rowConstraints>
-                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-               </rowConstraints>
+            </HBox>
+         </top>
+
+         <!-- Plateau 9x9 dans un cadre mosaïque doré -->
+         <center>
+            <StackPane alignment="CENTER" BorderPane.alignment="CENTER">
+               <padding>
+                  <Insets bottom="6.0" left="10.0" right="10.0" top="6.0" />
+               </padding>
                <children>
-                  <ImageView fitHeight="102.0" fitWidth="115.0" GridPane.rowIndex="4">
-                     <image>
-                        <Image url="@../images/img_Latice/img/bg_sea.png" />
-                     </image>
-                  </ImageView>
-                  <ImageView fitHeight="102.0" fitWidth="115.0" GridPane.rowIndex="3">
-                     <image>
-                        <Image url="@../images/img_Latice/img/bg_sea.png" />
-                     </image>
-                  </ImageView>
-                  <ImageView fitHeight="102.0" fitWidth="115.0" GridPane.rowIndex="2">
-                     <image>
-                        <Image url="@../images/img_Latice/img/bg_sea.png" />
-                     </image>
-                  </ImageView>
-                  <ImageView fitHeight="102.0" fitWidth="115.0" GridPane.rowIndex="1">
-                     <image>
-                        <Image url="@../images/img_Latice/img/bg_sea.png" />
-                     </image>
-                  </ImageView>
-                  <ImageView fitHeight="102.0" fitWidth="115.0">
-                     <image>
-                        <Image url="@../images/img_Latice/img/bg_sea.png" />
-                     </image>
-                  </ImageView>
+                  <StackPane maxHeight="596.0" maxWidth="596.0" styleClass="board-frame">
+                     <children>
+                        <GridPane fx:id="gridPaneCentral" alignment="CENTER" hgap="2.0" maxHeight="578.0" maxWidth="578.0" prefHeight="578.0" prefWidth="578.0" styleClass="board-grid" vgap="2.0">
+                           <columnConstraints>
+                              <ColumnConstraints hgrow="NEVER" />
+                              <ColumnConstraints hgrow="NEVER" />
+                              <ColumnConstraints hgrow="NEVER" />
+                              <ColumnConstraints hgrow="NEVER" />
+                              <ColumnConstraints hgrow="NEVER" />
+                              <ColumnConstraints hgrow="NEVER" />
+                              <ColumnConstraints hgrow="NEVER" />
+                              <ColumnConstraints hgrow="NEVER" />
+                              <ColumnConstraints hgrow="NEVER" />
+                           </columnConstraints>
+                           <rowConstraints>
+                              <RowConstraints vgrow="NEVER" />
+                              <RowConstraints vgrow="NEVER" />
+                              <RowConstraints vgrow="NEVER" />
+                              <RowConstraints vgrow="NEVER" />
+                              <RowConstraints vgrow="NEVER" />
+                              <RowConstraints vgrow="NEVER" />
+                              <RowConstraints vgrow="NEVER" />
+                              <RowConstraints vgrow="NEVER" />
+                              <RowConstraints vgrow="NEVER" />
+                           </rowConstraints>
+                        </GridPane>
+                        <javafx.scene.layout.Pane fx:id="calqueEffets" mouseTransparent="true" prefHeight="578.0" prefWidth="578.0" />
+                     </children>
+                  </StackPane>
                </children>
-            </GridPane>
-         </children>
-         <BorderPane.margin>
-            <Insets right="40.0" top="75.0" />
-         </BorderPane.margin>
-      </HBox>
-   </right>
-   <bottom>
-      <HBox alignment="CENTER" maxWidth="1000.0" prefHeight="86.0" prefWidth="1000.0" spacing="18.0" BorderPane.alignment="CENTER">
-         <padding>
-            <Insets bottom="18.0" top="8.0" />
-         </padding>
-         <children>
-            <Button fx:id="btnAcheter" minWidth="130.0" mnemonicParsing="false" onAction="#actionAcheter" styleClass="btn-secondary" text="ACHETER" />
-            <Button fx:id="btnPasse" minWidth="130.0" mnemonicParsing="false" onAction="#actionPasse" styleClass="btn-secondary" text="PASSE" />
-            <Button fx:id="btnEchange" minWidth="130.0" mnemonicParsing="false" onAction="#actionEchanger" styleClass="btn-secondary" text="ÉCHANGER" />
-            <Button fx:id="btnJouer" minWidth="150.0" mnemonicParsing="false" onAction="#actionJouer" styleClass="btn-primary" text="J'AI JOUÉ" />
-            <Region HBox.hgrow="ALWAYS" />
-            <Button fx:id="btnParametresLatice" maxHeight="50" maxWidth="50" minHeight="50" minWidth="50" onAction="#ouvrirParametresLatice" prefHeight="50" prefWidth="50" styleClass="btn-icon-round">
-	    <graphic>
-	        <ImageView fitHeight="50" fitWidth="50">
-	            <image>
-	                <Image url="@../images/img_Latice/img/parametre.png" />
-	            </image>
-	        </ImageView>
-	    </graphic>
-            <HBox.margin>
-               <Insets right="20.0" />
-            </HBox.margin>
-	</Button>
-         </children>
-      </HBox>
-   </bottom>
- </BorderPane>
- </children>
+            </StackPane>
+         </center>
+
+         <!-- Rack Joueur 1 -->
+         <left>
+            <StackPane alignment="CENTER" BorderPane.alignment="CENTER">
+               <padding>
+                  <Insets left="24.0" right="6.0" />
+               </padding>
+               <children>
+                  <VBox fx:id="cadreRack1" alignment="CENTER" maxHeight="520.0" maxWidth="116.0" spacing="6.0" styleClass="rack-frame">
+                     <children>
+                        <GridPane fx:id="rack1" alignment="CENTER" prefHeight="490.0" prefWidth="92.0" vgap="8.0">
+                           <columnConstraints>
+                              <ColumnConstraints halignment="CENTER" hgrow="NEVER" />
+                           </columnConstraints>
+                           <rowConstraints>
+                              <RowConstraints valignment="CENTER" vgrow="NEVER" />
+                              <RowConstraints valignment="CENTER" vgrow="NEVER" />
+                              <RowConstraints valignment="CENTER" vgrow="NEVER" />
+                              <RowConstraints valignment="CENTER" vgrow="NEVER" />
+                              <RowConstraints valignment="CENTER" vgrow="NEVER" />
+                           </rowConstraints>
+                        </GridPane>
+                     </children>
+                  </VBox>
+               </children>
+            </StackPane>
+         </left>
+
+         <!-- Rack Joueur 2 -->
+         <right>
+            <StackPane alignment="CENTER" BorderPane.alignment="CENTER">
+               <padding>
+                  <Insets left="6.0" right="24.0" />
+               </padding>
+               <children>
+                  <VBox fx:id="cadreRack2" alignment="CENTER" maxHeight="520.0" maxWidth="116.0" spacing="6.0" styleClass="rack-frame">
+                     <children>
+                        <GridPane fx:id="rack2" alignment="CENTER" prefHeight="490.0" prefWidth="92.0" vgap="8.0">
+                           <columnConstraints>
+                              <ColumnConstraints halignment="CENTER" hgrow="NEVER" />
+                           </columnConstraints>
+                           <rowConstraints>
+                              <RowConstraints valignment="CENTER" vgrow="NEVER" />
+                              <RowConstraints valignment="CENTER" vgrow="NEVER" />
+                              <RowConstraints valignment="CENTER" vgrow="NEVER" />
+                              <RowConstraints valignment="CENTER" vgrow="NEVER" />
+                              <RowConstraints valignment="CENTER" vgrow="NEVER" />
+                           </rowConstraints>
+                        </GridPane>
+                     </children>
+                  </VBox>
+               </children>
+            </StackPane>
+         </right>
+
+         <!-- Barre d'actions inférieure : menu à gauche, dock centré sous le plateau, paramètres à droite -->
+         <bottom>
+            <StackPane prefHeight="80.0" BorderPane.alignment="CENTER">
+               <padding>
+                  <Insets bottom="16.0" left="24.0" right="24.0" top="4.0" />
+               </padding>
+               <children>
+                  <Button fx:id="btnMenuPrincipal" onAction="#retourMenuPrincipal" styleClass="btn-secondary" text="← Menu" StackPane.alignment="CENTER_LEFT">
+                     <StackPane.margin>
+                        <Insets left="18.0" />
+                     </StackPane.margin>
+                  </Button>
+
+                  <HBox alignment="CENTER" maxWidth="-Infinity" spacing="14.0" styleClass="action-dock" StackPane.alignment="CENTER">
+                     <children>
+                        <Button fx:id="btnAcheter" minWidth="154.0" mnemonicParsing="false" onAction="#actionAcheter" styleClass="btn-primary" text="ACHETER (2 pts)">
+                           <graphic>
+                              <Label styleClass="btn-glyph-dark" text="✦" />
+                           </graphic>
+                        </Button>
+                        <Button fx:id="btnEchange" minWidth="136.0" mnemonicParsing="false" onAction="#actionEchanger" styleClass="btn-secondary" text="ÉCHANGER">
+                           <graphic>
+                              <Label styleClass="btn-glyph" text="⇄" />
+                           </graphic>
+                        </Button>
+                        <Button fx:id="btnPasse" minWidth="112.0" mnemonicParsing="false" onAction="#actionPasse" styleClass="btn-secondary" text="PASSE">
+                           <graphic>
+                              <Label styleClass="btn-glyph" text="»" />
+                           </graphic>
+                        </Button>
+                        <Button fx:id="btnIndice" minWidth="112.0" mnemonicParsing="false" onAction="#actionIndice" styleClass="btn-hint" text="INDICE">
+                           <graphic>
+                              <Label styleClass="btn-glyph" text="✧" />
+                           </graphic>
+                        </Button>
+                     </children>
+                  </HBox>
+
+                  <Button fx:id="btnParametresLatice" maxHeight="46" maxWidth="46" minHeight="46" minWidth="46" onAction="#ouvrirParametresLatice" prefHeight="46" prefWidth="46" styleClass="btn-icon-round" StackPane.alignment="CENTER_RIGHT">
+                     <StackPane.margin>
+                        <Insets right="32.0" />
+                     </StackPane.margin>
+                     <graphic>
+                        <ImageView fitHeight="26" fitWidth="26" preserveRatio="true">
+                           <image>
+                              <Image url="@../images/img_Latice/img/parametre.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                  </Button>
+               </children>
+            </StackPane>
+         </bottom>
+
+      </BorderPane>
+   </children>
 </StackPane>
