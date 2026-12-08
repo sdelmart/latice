@@ -2,6 +2,23 @@
 
 Toutes les évolutions notables du projet, de la reprise après la SAE de groupe jusqu'à aujourd'hui.
 
+## 2.0.0
+
+### Interface & Identité visuelle
+- **Refonte complète « Océan Nocturne & Mosaïque Dorée »** : nouvel écran d'accueil 2 colonnes avec mosaïque animée, HUD modernisé avec mise en valeur du tour actif, fenêtre de paramètres à 2 onglets (Audio & Visuel / Jeu & IA), écran de fin de partie animé avec confettis et règles illustrées en 7 cartes.
+- **Logo d'application sur mesure** : icône transparente arrondie aux standards macOS/Windows/Linux (`icone.png`, `latice.icns`, `latice.ico`, `latice.png`) avec intégration dans le Dock macOS.
+- **Audio équilibré** : effets sonores adoucis (`clic.wav`, `erreur.wav`), volumes calibrés et continuité musicale garantie entre les écrans.
+
+### Nouvelles fonctionnalités
+- **Profils, statistiques & trophées** : gestion des profils (créer, modifier, supprimer), statistiques par joueur (parties, victoires, taux %, record, série en cours) et 7 succès à débloquer (`Première victoire`, `Coup royal`, `Maître du Blitz`, `Tombeur de l'IA`, `Série de 3`, `Champion Bo3`, `Vétéran`).
+- **Replays en direct** : chaque partie enregistre l'historique complet des coups ; nouvel écran **Replays** permettant de revoir les parties coup par coup (lecture/pause, pas-à-pas, 1×/2×), les renommer et les supprimer.
+- **Gameplay enrichi** :
+  - Validation automatique de fin de tour dès qu'aucune action ou coup légal ne reste.
+  - Clic-pour-poser + glisser-déposer avec aperçu visuel de la tuile + raccourcis clavier (`A`, `E`, `P`, `H`, `Échap`).
+  - Surbrillance du dernier coup joué, bouton **Indice** (`H`) et popups de score flottants (`+2 pts !`, `☀ +4 pts !`).
+  - Mode **Chrono / Blitz** (20 s ou 30 s par tour) et mode **Série Best-of-3**.
+  - IA à 3 niveaux de difficulté (*Facile*, *Normale*, *Difficile* avec achat d'actions supplémentaires) et vitesse réglable.
+
 ## 1.0.0
 
 ### Règles (corrigées et complétées)
